@@ -1,0 +1,27 @@
+Mirsal (مِرسال) — Offline Job Application Studio
+Copyright (c) 2026 Eng. Mohamed Ahmed Ashor (م. محمد أحمد عاشور)
+All Rights Reserved.
+
+PROPRIETARY SOFTWARE LICENSE NOTICE
+
+1. Ownership
+   Mirsal (including its source code, architecture, UI/UX design system,
+   localization, offline extraction logic, and print layout) is the exclusive
+   intellectual property of Eng. Mohamed Ahmed Ashor.
+
+2. Permitted Use
+   - Personal Edition (Mirsal_Personal.html): Licensed strictly for the
+     author's private personal use.
+   - Public & Portfolio Edition (Mirsal_Public.html): Free for individual
+     personal use and non-commercial portfolio evaluation.
+
+3. Restrictions
+   Without prior written permission from the copyright holder, you may NOT:
+   - Sell, rent, sublicense, or use this software for commercial gain;
+   - Redistribute modified or unmodified copies publicly as your own work;
+   - Remove, obscure, or alter any copyright notice, developer attribution,
+     or build provenance identifier embedded in the software.
+
+4. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. ALL DATA IS STORED LOCALLY IN THE USER'S BROWSER (100% OFFLINE).
