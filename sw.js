@@ -1,5 +1,5 @@
 /*
- * Mirsal (مِرسال) v1.0.2 — Network-First Offline Service Worker
+ * Mirsal (مِرسال) v1.0.3 — Network-First Offline Service Worker
  * Copyright (c) 2026 Eng. Mohamed Ahmed Ashor — All Rights Reserved.
  *
  * Security & Freshness Guarantee:
@@ -10,7 +10,7 @@
  */
 "use strict";
 
-const CACHE_NAME = "mirsal-offline-v1.0.2";
+const CACHE_NAME = "mirsal-offline-v1.0.3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

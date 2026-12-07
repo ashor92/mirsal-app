@@ -19,7 +19,6 @@
 <meta name="copyright" content="© 2026 Eng. Mohamed Ahmed Ashor. All Rights Reserved.">
 <meta name="theme-color" id="metaThemeColor" content="#F4F6FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مِرسال">
 <title>مِرسال — استوديو رسائل التقديم الوظيفي | Mirsal</title>
@@ -59,8 +58,18 @@
     document.documentElement.dataset.theme = effTheme;
     document.documentElement.dataset.glassLevel = effGlass;
     document.documentElement.dataset.density = dens;
-    var tc = document.getElementById("metaThemeColor");
-    if (tc) tc.content = effTheme === "dark" ? "#0B1120" : (effTheme === "warm" ? "#F4EFE6" : "#F4F6FA");
+    var hex = effTheme === "dark" ? "#0B1120" : (effTheme === "warm" ? "#F4EFE6" : "#F4F6FA");
+    var hd = document.head || document.getElementsByTagName("head")[0];
+    if (hd) {
+      var olds = hd.querySelectorAll('meta[name="theme-color"]');
+      for (var ti = 0; ti < olds.length; ti++) olds[ti].remove();
+      var nm = document.createElement("meta");
+      nm.name = "theme-color";
+      nm.id = "metaThemeColor";
+      nm.content = hex;
+      hd.appendChild(nm);
+    }
+    document.documentElement.style.backgroundColor = hex;
   } catch (e) {
     document.documentElement.dataset.theme = "light";
     document.documentElement.dataset.glassLevel = "balanced";
@@ -5228,10 +5237,21 @@ ${c.phone} | ${c.email} | ${c.linkedin}`
     document.documentElement.dataset.glassLevel = effGlass;
     document.documentElement.dataset.density = settings.density;
 
-    const metaTc = document.getElementById("metaThemeColor");
-    if (metaTc) {
-      metaTc.content = effTheme === "dark" ? "#0B1120" : (effTheme === "warm" ? "#F4EFE6" : "#F4F6FA");
-    }
+    const tcHex = effTheme === "dark" ? "#0B1120" : (effTheme === "warm" ? "#F4EFE6" : "#F4F6FA");
+    try {
+      const hd = document.head || document.getElementsByTagName("head")[0];
+      if (hd) {
+        hd.querySelectorAll('meta[name="theme-color"]').forEach(el => el.remove());
+        const m = document.createElement("meta");
+        m.name = "theme-color";
+        m.id = "metaThemeColor";
+        m.content = tcHex;
+        hd.appendChild(m);
+      }
+      document.documentElement.style.backgroundColor = tcHex;
+      if (document.body) document.body.style.backgroundColor = tcHex;
+      window.__mirsalTcSyncV103 = true;
+    } catch (e) {}
 
     // Sync quick theme icon
     const isDark = effTheme === "dark";
@@ -8435,6 +8455,8 @@ Build ID: ${MIRSAL_META.buildId}`;
   if (navigator.storage && navigator.storage.persist) {
     try { navigator.storage.persist().catch(() => {}); } catch (e) {}
   }
+  window.addEventListener("pageshow", () => { try { applySettingsToDom(); } catch (e) {} });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { try { applySettingsToDom(); } catch (e) {} } });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     try { navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {}); } catch (e) {}
   }
