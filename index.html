@@ -19,6 +19,7 @@
 <meta name="copyright" content="© 2026 Eng. Mohamed Ahmed Ashor. All Rights Reserved.">
 <meta name="theme-color" id="metaThemeColor" content="#F4F6FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مِرسال">
 <title>مِرسال — استوديو رسائل التقديم الوظيفي | Mirsal</title>
@@ -8433,6 +8434,9 @@ Build ID: ${MIRSAL_META.buildId}`;
   renderAll();
   if (navigator.storage && navigator.storage.persist) {
     try { navigator.storage.persist().catch(() => {}); } catch (e) {}
+  }
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    try { navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {}); } catch (e) {}
   }
 })();
 </script>
